@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or the accompanying analysis, please cite it as below."
+title: "Customer Churn Prediction with K-Nearest Neighbors"
+abstract: >-
+  A reproducible end-to-end machine learning project that predicts customer
+  churn from transaction data: exploratory analysis, feature encoding,
+  stratified train/test split, standardisation, a sweep over k, and a full
+  evaluation with a confusion matrix, accuracy, precision, recall, specificity
+  and F1-score.
+type: software
+authors:
+  - family-names: "Yousefi"
+    given-names: "Ali"
+    alias: "KopolArt"
+    website: "https://kopolart.ir"
+year: 2026
+license: MIT
+repository-code: "https://github.com/kopolart/knn-customer-churn"
+keywords:
+  - machine-learning
+  - k-nearest-neighbors
+  - customer-churn
+  - scikit-learn
+  - classification
+  - python

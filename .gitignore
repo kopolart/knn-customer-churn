@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Fitted artifacts (recreate with `python train.py`)
+models/
+
+# Generated predictions
+predictions.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

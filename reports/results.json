@@ -1,0 +1,97 @@
+{
+  "dataset": {
+    "rows": 10000,
+    "columns": 14,
+    "churn_rate": 0.109
+  },
+  "split": {
+    "test_size": 0.2,
+    "seed": 42,
+    "train_rows": 8000,
+    "test_rows": 2000
+  },
+  "model": {
+    "algorithm": "KNeighborsClassifier",
+    "n_neighbors": 5,
+    "n_features": 19,
+    "train_accuracy": 0.903
+  },
+  "k_sweep": {
+    "k_values": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21
+    ],
+    "train_accuracy": [
+      1.0,
+      0.9145,
+      0.903,
+      0.897875,
+      0.894875,
+      0.89375,
+      0.8935,
+      0.892125,
+      0.8915,
+      0.89175,
+      0.8915
+    ],
+    "test_accuracy": [
+      0.837,
+      0.866,
+      0.8785,
+      0.8875,
+      0.8895,
+      0.89,
+      0.89,
+      0.889,
+      0.8895,
+      0.8895,
+      0.8905
+    ],
+    "best_k": 21,
+    "best_k_accuracy": 0.8905
+  },
+  "confusion_matrix": {
+    "tn": 1740,
+    "fp": 42,
+    "fn": 201,
+    "tp": 17
+  },
+  "metrics": {
+    "accuracy": 0.8785,
+    "precision": 0.288135593220339,
+    "recall": 0.0779816513761468,
+    "specificity": 0.9764309764309764,
+    "f1": 0.12274368231046931
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\nRetained (0)       0.90      0.98      0.93      1782\n Churned (1)       0.29      0.08      0.12       218\n\n    accuracy                           0.88      2000\n   macro avg       0.59      0.53      0.53      2000\nweighted avg       0.83      0.88      0.85      2000\n",
+  "features": [
+    "age",
+    "gender",
+    "annual_income",
+    "spending_score",
+    "num_purchases",
+    "avg_purchase_value",
+    "membership_years",
+    "website_visits_per_month",
+    "cart_abandon_rate",
+    "country_Australia",
+    "country_Brazil",
+    "country_Canada",
+    "country_France",
+    "country_Germany",
+    "country_India",
+    "country_Japan",
+    "country_South Africa",
+    "country_UK",
+    "country_USA"
+  ]
+}

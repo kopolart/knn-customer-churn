@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    env:
+      MPLBACKEND: Agg
+      PYTHONIOENCODING: utf-8
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Train and evaluate the model
+        run: python train.py
+
+      - name: Check the evaluation contract
+        run: |
+          python - <<PY
+          import json
+          results = json.load(open("reports/results.json"))
+          metrics = results["metrics"]
+          assert 0.80 < metrics["accuracy"] < 0.95, metrics
+          assert results["confusion_matrix"]["tn"] > 0
+          print("metrics:", {k: round(v, 4) for k, v in metrics.items()})
+          PY
+
+      - name: Smoke-test inference
+        run: python predict.py --limit 5
