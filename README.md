@@ -120,16 +120,16 @@ probability calibration, or a model that can express non-linear interactions.
 
 ```mermaid
 flowchart LR
-    A[("Customer_Transactions.csv<br/>10,000 × 14")] --> B[Drop ID, free text<br/>and raw date]
-    B --> C[Label-encode gender<br/>One-hot encode country]
+    A["Raw CSV<br/>10,000 x 14"] --> B["Drop ID and raw date"]
+    B --> C["Encode gender<br/>One-hot country"]
     C --> D["Stratified split<br/>80 / 20"]
     D --> E["StandardScaler<br/>fit on train only"]
-    E --> F["Sweep k = 1, 3, …, 21"]
+    E --> F["Sweep k = 1 to 21"]
     F --> G["Final KNN<br/>k = 5"]
-    G --> H["Confusion matrix<br/>+ 5 metrics"]
-    H --> I[("reports/results.json<br/>assets/*.png")]
-    G --> J[("models/knn_churn.joblib")]
-    J --> K["predict.py<br/>churn probability per customer"]
+    G --> H["Confusion matrix<br/>5 metrics"]
+    H --> I["reports/results.json<br/>assets figures"]
+    G --> J["models/knn_churn.joblib"]
+    J --> K["predict.py<br/>churn probability"]
 ```
 
 ---
